@@ -1,0 +1,6 @@
+# Local response logs & test artifacts (never push to public GitHub)
+responses.txt
+responses.json
+__pycache__/
+*.pyc
+.DS_Store

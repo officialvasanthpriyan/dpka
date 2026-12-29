@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Every Piece Leads To You ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Background Canvases, Romantic Aurora & 3D Adventure Horizon -->
+  <div class="romantic-backdrop" aria-hidden="true">
+    <div class="aurora-ribbon aurora-ribbon--rose"></div>
+    <div class="aurora-ribbon aurora-ribbon--gold"></div>
+    <div class="moonlight-halo"></div>
+    <div class="compass-watermark"></div>
+  </div>
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+  <div class="adventure-horizon" aria-hidden="true">
+    <div class="mountain-layer mountain-layer--far"></div>
+    <div class="mountain-layer mountain-layer--mid"></div>
+    <div class="mountain-layer mountain-layer--near"></div>
+  </div>
+  <div id="balloonLayer" class="balloon-layer" aria-hidden="true"></div>
+  <canvas id="celebrationCanvas" aria-hidden="true"></canvas>
+  <div id="reactionLayer" class="reaction-layer" aria-hidden="true"></div>
+
+  <!-- Theatrical Transition Curtain Between Chapters -->
+  <div id="transitionVeil" class="transition-veil" aria-hidden="true">
+    <div class="veil-rays"></div>
+    <div class="veil-ring"></div>
+    <div class="veil-content">
+      <p id="veilEyebrow" class="eyebrow">Chapter Complete</p>
+      <h2 id="veilTitle" class="veil-title gold-shimmer">Unlocking Next Memory...</h2>
+    </div>
+  </div>
+
+  <!-- Subtle Floating Audio Toggle -->
+  <button
+    id="audioToggle"
+    class="audio-toggle"
+    type="button"
+    aria-label="Toggle romantic melody"
+    title="Toggle romantic melody"
+  >
+    <span class="audio-icon" aria-hidden="true">♪</span>
+    <span class="audio-label">Melody: Off</span>
+  </button>
+
+  <!-- Chapter Navigation Pill (Revealed after Convincing) -->
+  <nav id="chapterNav" class="chapter-nav" aria-label="Chapters" hidden>
+    <button class="chapter-pill" data-target="apologyStage" type="button">
+      0 · Apology
+    </button>
+    <button class="chapter-pill is-current" data-target="puzzleStage" type="button">
+      I · Jigsaw
+    </button>
+    <button class="chapter-pill" data-target="cubeStage" type="button">
+      II · Cube Wave
+    </button>
+    <button class="chapter-pill" data-target="confessionStage" type="button">
+      III · Summit
+    </button>
+  </nav>
+
+  <!-- =========================================================
+       ACT 0: 3D ADVENTURE CONVINCING & PEACE TREATY (FIRST PAGE)
+       ========================================================= -->
+  <section id="apologyStage" class="stage stage--active" aria-label="Heartfelt Apology">
+    <div class="curtain-glow"></div>
+
+    <div id="apologyCard" class="apology-card">
+      <!-- Interactive 3D Explorer Compass -->
+      <div id="compass3D" class="compass-3d" title="Move cursor or tap to spin the compass">
+        <div class="compass-ring-outer"></div>
+        <div class="compass-ring-inner">
+          <span class="compass-dir compass-dir--n">N</span>
+          <span class="compass-dir compass-dir--e">E</span>
+          <span class="compass-dir compass-dir--s">S</span>
+          <span class="compass-dir compass-dir--w">W</span>
+          <div id="compassNeedle" class="compass-needle">
+            <span class="needle-north"></span>
+            <span class="needle-south"></span>
+            <span class="needle-hub"></span>
+          </div>
+        </div>
+      </div>
+
+      <p class="eyebrow">Basecamp · Heart-to-Heart Before Anything Else</p>
+      <h1 class="apology-title">
+        No Ego, Just Truth…<br />
+        <span class="gold-shimmer">Let's Build This Together</span>
+      </h1>
+
+      <!-- CUSTOMIZE YOUR APOLOGY MESSAGE HERE -->
+      <p class="apology-note">
+        I know why you're hurt—you feel I haven't given you the time you
+        deserve, haven't made you feel truly special, and haven't put in the
+        effort your standards call for. My casual, light-hearted nature made
+        things feel careless, and not asking or checking in with you before
+        deciding things only added to that pain.
+      </p>
+      <p class="apology-thanks-sorry">
+        <span><strong>Special Sorry</strong> for every moment I hurt you.</span>
+        <span class="dot-sep" aria-hidden="true">✦</span>
+        <span><strong>Special Thanks</strong> for patiently putting up with everything so far.</span>
+      </p>
+
+      <!-- 3D Flip-Cards of Genuine Commitments -->
+      <p class="flip-hint">Tap each 3D card to read what I truly mean ✦</p>
+      <div class="promise-cards-3d promise-cards-3d--4">
+        <button class="promise-card" type="button" aria-pressed="false">
+          <div class="promise-card-inner">
+            <div class="promise-face promise-face--front">
+              <span class="promise-icon">🕰️</span>
+              <span class="promise-label">Time, Effort &amp; Priority</span>
+              <span class="promise-tap">Tap to flip ↻</span>
+            </div>
+            <div class="promise-face promise-face--back">
+              <p>You matter deeply to me. I'll give you real, undivided time, take your feelings seriously instead of being casual, and always check with you first.</p>
+            </div>
+          </div>
+        </button>
+
+        <button class="promise-card" type="button" aria-pressed="false">
+          <div class="promise-card-inner">
+            <div class="promise-face promise-face--front">
+              <span class="promise-icon">🤝</span>
+              <span class="promise-label">Love Needs Both Of Us</span>
+              <span class="promise-tap">Tap to flip ↻</span>
+            </div>
+            <div class="promise-face promise-face--back">
+              <p>Nobody knows everything from day one—I'll look after you, and you look after me. Love only builds when we both build it together and meet halfway.</p>
+            </div>
+          </div>
+        </button>
+
+        <button class="promise-card" type="button" aria-pressed="false">
+          <div class="promise-card-inner">
+            <div class="promise-face promise-face--front">
+              <span class="promise-icon">🌅</span>
+              <span class="promise-label">1-Hour / Same-Day Rule</span>
+              <span class="promise-tap">Tap to flip ↻</span>
+            </div>
+            <div class="promise-face promise-face--back">
+              <p>Holding onto fights only grows resentment until both hearts feel distant. Let's disagree if we must—but solve it in 1 hour, or before the day ends. No ego.</p>
+            </div>
+          </div>
+        </button>
+
+        <button class="promise-card" type="button" aria-pressed="false">
+          <div class="promise-card-inner">
+            <div class="promise-face promise-face--front">
+              <span class="promise-icon">🕊️</span>
+              <span class="promise-label">Forgive &amp; Tell Me</span>
+              <span class="promise-tap">Tap to flip ↻</span>
+            </div>
+            <div class="promise-face promise-face--back">
+              <p>When one tries sincerely to convince, let's learn to forgive and let go. Tell me what you want me to do for you—I'm ready to listen and do it.</p>
+            </div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Interactive Commitments & Storm-to-Sunshine Understanding Meter -->
+      <div class="storm-meter">
+        <div class="storm-meter-head">
+          <span id="weatherBadge" class="weather-badge">⛈️ Working Through the Storm</span>
+          <span id="peacePercent" class="peace-percent">Understanding: 20%</span>
+        </div>
+        <div class="progress-track">
+          <div id="peaceFill" class="progress-fill peace-fill"></div>
+        </div>
+
+        <p class="commitments-prompt">Tap the changes you expect from me—I'll lock in every single one:</p>
+        <div class="commitments-grid">
+          <button class="commit-chip" type="button" data-note="Committed: Undivided, distraction-free quality time for you.">
+            🕰️ Dedicated Quality Time
+          </button>
+          <button class="commit-chip" type="button" data-note="Committed: Always asking &amp; keeping you in the loop first.">
+            💬 Ask &amp; Respect First
+          </button>
+          <button class="commit-chip" type="button" data-note="Committed: Less casual jokes when something matters to you.">
+            🌿 Serious When It Matters
+          </button>
+          <button class="commit-chip" type="button" data-note="Committed: Zero ego—resolve every fight within the same day.">
+            🌅 Same-Day Resolution
+          </button>
+        </div>
+
+        <form id="customExpectationForm" class="expectation-form">
+          <input
+            id="customExpectationInput"
+            class="expectation-input"
+            type="text"
+            maxlength="100"
+            placeholder="Tell me anything else you want me to do for you…"
+            aria-label="Write what you expect from me"
+          />
+          <button class="ctrl-btn ctrl-btn--gold" type="submit">
+            Lock Promise ✦
+          </button>
+        </form>
+        <div id="lockedPromisesList" class="locked-punishments" hidden></div>
+        <p id="treatyStatus" class="treaty-status"></p>
+      </div>
+
+      <!-- 4-Level Problem Resolution & Punishment Guide -->
+      <div class="problem-tiers-box">
+        <p class="tiers-heading">
+          No Matter How Big the Problem — What I'll Do &amp; My Punishments
+        </p>
+        <div class="tier-tabs" role="tablist" aria-label="Problem severity levels">
+          <button class="tier-tab is-active" type="button" data-tier="small" role="tab" aria-selected="true">
+            🌱 Small
+          </button>
+          <button class="tier-tab" type="button" data-tier="medium" role="tab" aria-selected="false">
+            🌧️ Medium
+          </button>
+          <button class="tier-tab" type="button" data-tier="big" role="tab" aria-selected="false">
+            ⛈️ Big
+          </button>
+          <button class="tier-tab" type="button" data-tier="extreme" role="tab" aria-selected="false">
+            🌋 Extreme
+          </button>
+        </div>
+
+        <div id="tierPanel" class="tier-panel" role="tabpanel">
+          <div class="tier-row">
+            <span class="tier-badge">How I'll Convince You</span>
+            <p id="tierConvinceText" class="tier-text"></p>
+          </div>
+          <div class="tier-row">
+            <span class="tier-badge tier-badge--punish">My Punishment</span>
+            <p id="tierPunishText" class="tier-text"></p>
+          </div>
+        </div>
+
+        <form id="punishmentForm" class="expectation-form expectation-form--tight">
+          <input
+            id="customPunishmentInput"
+            class="expectation-input"
+            type="text"
+            maxlength="110"
+            placeholder="Set your own punishment or tell me what I must do for this level…"
+            aria-label="Set a punishment or action"
+          />
+          <button class="ctrl-btn" type="submit">
+            Assign Punishment ⚖️
+          </button>
+        </form>
+        <div id="lockedPunishmentsList" class="locked-punishments" hidden></div>
+      </div>
+
+      <div class="apology-actions">
+        <button id="forgiveBtn" class="btn-yes" type="button">
+          <span>I Hear You… Let's Build This Together</span>
+          <span aria-hidden="true">🧭✨</span>
+        </button>
+        <button id="madBtn" class="btn-shy" type="button">
+          I still need a moment 🌧️
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ACT 1: THE ENCHANTED ADVENTURE TRAILHEAD
+       ========================================================= -->
+  <section id="introStage" class="stage" aria-label="Expedition Trailhead" hidden>
+    <div class="curtain-glow"></div>
+    <div class="intro-orbit intro-orbit--1" aria-hidden="true"></div>
+    <div class="intro-orbit intro-orbit--2" aria-hidden="true"></div>
+
+    <div id="envelopeCard" class="envelope-card">
+      <div class="card-ornament card-ornament--top">✦ ⛰️ ✦</div>
+      <p class="eyebrow">Trailhead Unlocked · Thank You For Forgiving Me</p>
+      <h1 class="hero-title">
+        Every Great Adventure<br />
+        <span class="gold-shimmer">Begins With You</span>
+      </h1>
+      <p class="hero-subtitle">
+        Now that you've given my heart a second chance, I hid two interactive
+        memory trails and one unforgettable summit question just for you.
+      </p>
+
+      <button id="startBtn" class="wax-seal-btn" type="button">
+        <span class="wax-seal-ring"></span>
+        <span class="wax-seal-core">
+          <svg class="heart-svg" viewBox="0 0 32 32" aria-hidden="true">
+            <path
+              d="M16 28.5C16 28.5 3.5 20.4 3.5 11.4C3.5 7.2 6.8 4 10.8 4C13.2 4 15.2 5.2 16 7C16.8 5.2 18.8 4 21.2 4C25.2 4 28.5 7.2 28.5 11.4C28.5 20.4 16 28.5 16 28.5Z"
+            />
+          </svg>
+        </span>
+        <span class="wax-seal-text">Begin the Adventure</span>
+      </button>
+
+      <p class="hint-caption">Tap the compass seal to enter Trail I ✨</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ACT 2: THE INTERACTIVE JIGSAW PUZZLE
+       ========================================================= -->
+  <section id="puzzleStage" class="stage" aria-label="Photo Puzzle" hidden>
+    <header class="puzzle-header">
+      <p class="eyebrow">Piece By Piece</p>
+      <h2 class="section-title">Put the Memory Together</h2>
+      <div class="progress-bar-wrap" aria-live="polite">
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <span id="progressText" class="progress-text">0 / 9 Pieces Placed</span>
+      </div>
+      <p id="whisperQuote" class="whisper-quote">
+        Drag a piece onto the frame—or tap a piece and tap its glowing spot.
+      </p>
+    </header>
+
+    <main class="puzzle-workspace">
+      <!-- Left / Center: Target Frame -->
+      <div class="board-column">
+        <div id="boardFrame" class="board-frame">
+          <div class="frame-corner frame-corner--tl"></div>
+          <div class="frame-corner frame-corner--tr"></div>
+          <div class="frame-corner frame-corner--bl"></div>
+          <div class="frame-corner frame-corner--br"></div>
+
+          <div id="puzzleBoard" class="puzzle-board">
+            <!-- Ghost reference image for subtle guidance / Peek mode -->
+            <img
+              id="ghostGuide"
+              class="ghost-guide"
+              src="assets/photo.jpg"
+              alt=""
+              aria-hidden="true"
+              draggable="false"
+            />
+            <div id="slotsLayer" class="slots-layer"></div>
+            <div id="placedLayer" class="placed-layer"></div>
+            <div id="completeGlow" class="complete-glow"></div>
+          </div>
+        </div>
+
+        <div class="board-controls">
+          <button id="peekBtn" class="ctrl-btn" type="button">
+            <span>👁</span> Peek
+          </button>
+          <button id="gridToggleBtn" class="ctrl-btn" type="button">
+            <span>❖</span> Mode: 3×3
+          </button>
+          <button id="autoSolveBtn" class="ctrl-btn ctrl-btn--gold" type="button">
+            <span>✨</span> Complete with Magic
+          </button>
+        </div>
+      </div>
+
+      <!-- Right / Bottom: Scattered Pieces Tray -->
+      <aside class="tray-column" aria-label="Puzzle Pieces">
+        <div class="tray-header">
+          <span class="tray-title">Scattered Memories</span>
+          <span class="tray-tip">Double-tap any piece to fly it home</span>
+        </div>
+        <div id="piecesTray" class="pieces-tray"></div>
+      </aside>
+    </main>
+  </section>
+
+  <!-- =========================================================
+       ACT 2B: 3D CUBE WAVE MOSAIC PUZZLE (SECOND PHOTO)
+       ========================================================= -->
+  <section id="cubeStage" class="stage" aria-label="3D Cube Wave Puzzle" hidden>
+    <header class="puzzle-header">
+      <p class="eyebrow">Chapter II · Liquid Cube Mosaic</p>
+      <h2 class="section-title">Ripple Through the Cubes</h2>
+      <div class="progress-bar-wrap" aria-live="polite">
+        <div class="progress-track">
+          <div id="cubeProgressFill" class="progress-fill"></div>
+        </div>
+        <span id="cubeProgressText" class="progress-text">0 / 104 Cubes Aligned</span>
+      </div>
+      <p id="cubeWhisper" class="whisper-quote">
+        Glide your cursor to send a magnification wave—click or drag across turned cubes to align them.
+      </p>
+    </header>
+
+    <div class="cube-stage-body">
+      <div id="cubeFrame" class="cube-frame">
+        <div class="frame-corner frame-corner--tl"></div>
+        <div class="frame-corner frame-corner--tr"></div>
+        <div class="frame-corner frame-corner--bl"></div>
+        <div class="frame-corner frame-corner--br"></div>
+
+        <div id="cubeGrid" class="cube-grid" role="application" aria-label="Interactive 3D cube wave puzzle"></div>
+      </div>
+
+      <div class="board-controls">
+        <button id="reshuffleCubesBtn" class="ctrl-btn" type="button">
+          <span>🎲</span> Reshuffle Cubes
+        </button>
+        <button id="autoCubeWaveBtn" class="ctrl-btn ctrl-btn--gold" type="button">
+          <span>🌊</span> Complete with Wave
+        </button>
+        <button id="toConfessionBtn" class="ctrl-btn" type="button" hidden>
+          <span>💌</span> Open Confession →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ACT 3: THE GRAND CONFESSION REVEAL
+       ========================================================= -->
+  <section id="confessionStage" class="stage" aria-label="Grand Confession" hidden>
+    <div class="confession-layout">
+      <!-- Dual Illuminated Portrait Centerpiece -->
+      <div id="portraitShowcase" class="portrait-showcase">
+        <div class="sunburst-rays" aria-hidden="true"></div>
+        <div class="portrait-halo"></div>
+        <div class="portrait-arch" id="primaryArch" title="Tap to swap featured photo">
+          <div class="portrait-inner">
+            <img
+              id="primaryPortraitImg"
+              src="assets/photo.jpg"
+              alt="The person who holds my heart"
+              class="final-portrait"
+            />
+            <div class="portrait-sheen"></div>
+          </div>
+          <div class="portrait-badge">✦ My Forever Favorite ✦</div>
+        </div>
+
+        <button
+          id="secondaryCardBtn"
+          class="secondary-portrait-card"
+          type="button"
+          title="Tap to bring this memory forward"
+          aria-label="Swap featured portrait"
+        >
+          <img
+            id="secondaryPortraitImg"
+            src="assets/photo2.jpg"
+            alt="That radiant smile"
+          />
+          <span class="secondary-caption">Tap to swap ✨</span>
+        </button>
+      </div>
+
+      <!-- CUSTOMIZE YOUR CONFESSION MESSAGE HERE -->
+      <article class="confession-card">
+        <p class="script-greeting">To my favorite adventure partner,</p>
+        <h2 class="confession-headline">
+          Every Trail &amp; Every Peak<br />
+          <span class="gold-shimmer">Leads Straight To You</span>
+        </h2>
+
+        <div class="letter-body">
+          <p class="stanza" style="--delay: 0.35s">
+            I put this adventure together because just saying sorry wasn't
+            enough—I wanted you to see how every little piece of you turns
+            ordinary moments into the wildest, happiest journey of my life.
+          </p>
+          <p class="stanza" style="--delay: 0.85s">
+            Your fearless laugh, your warmth, the way your eyes light up under
+            open skies—you aren't just someone I adore. You are my peace after
+            every storm and the only co-traveler I ever want beside me.
+          </p>
+          <p class="stanza stanza--highlight" style="--delay: 1.35s">
+            From silly fights to grand adventures ahead—I love you deeply.
+            Will you be mine and explore every chapter of life with me?
+          </p>
+        </div>
+
+        <!-- Cute Interactive Mini-Secrets -->
+        <div class="secrets-strip" aria-label="Tap for cute secret notes">
+          <button class="secret-chip" type="button" data-secret="Side effects of looking at your photos: nonstop smiling and forgetting everything I was supposed to do today 😵‍💫💖">
+            <span>⚠️</span> Side Effects
+          </button>
+          <button class="secret-chip" type="button" data-secret="Honest truth: I rewrote this page way too many times trying to look cool… and still ended up blushing like an idiot 🙈">
+            <span>🤫</span> Honest Truth
+          </button>
+          <button class="secret-chip" type="button" data-secret="Your superpower: turning an ordinary day into my favorite memory in literally 0.4 seconds ✨">
+            <span>🦸‍♀️</span> Your Superpower
+          </button>
+        </div>
+        <p id="secretRevealBox" class="secret-reveal-box" hidden></p>
+
+        <div id="proposalActions" class="proposal-actions">
+          <button id="yesBtn" class="btn-yes" type="button">
+            <span>Yes, Always &amp; Forever</span>
+            <span aria-hidden="true">💍✨</span>
+          </button>
+          <button id="shyBtn" class="btn-shy" type="button">
+            Let me think... 🙈
+          </button>
+        </div>
+
+        <!-- Shown after clicking "Yes, Always & Forever" -->
+        <div id="keepsakeBanner" class="keepsake-banner" hidden>
+          <div class="keepsake-crest">♥</div>
+          <h3 class="keepsake-title">She Said Yes! Forever Begins Now ✨</h3>
+          <p class="keepsake-note">
+            Thank you for choosing me—I promise to cherish every piece of your
+            heart, always.
+          </p>
+          <p id="keepsakeDate" class="keepsake-date"></p>
+          <form id="finalNoteForm" class="expectation-form expectation-form--tight">
+            <input
+              id="finalNoteInput"
+              class="expectation-input"
+              type="text"
+              maxlength="140"
+              placeholder="Write a final message or note for me… 💌"
+              aria-label="Final message for me"
+            />
+            <button class="ctrl-btn ctrl-btn--gold" type="submit">
+              Save Note 💌
+            </button>
+          </form>
+          <p id="finalNoteStatus" class="treaty-status"></p>
+          <div class="keepsake-actions">
+            <button id="loveBurstBtn" class="btn-yes btn-yes--compact" type="button">
+              <span>🎆 Celebrate Together</span>
+              <span id="hugCounter" class="hug-badge">0</span>
+            </button>
+            <button id="replayBtn" class="ctrl-btn ctrl-btn--gold" type="button">
+              ↻ Replay the Story
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
+

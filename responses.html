@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Private Responses Vault 🔒</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .vault-shell {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pin-card {
+      width: 100%;
+      max-width: 420px;
+      padding: 36px 28px;
+      border-radius: 26px;
+      background: linear-gradient(160deg, rgba(36, 12, 21, 0.92), rgba(13, 4, 8, 0.96));
+      border: 1px solid rgba(243, 215, 150, 0.34);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78);
+      text-align: center;
+      backdrop-filter: blur(16px);
+    }
+
+    .pin-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .pin-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(243, 215, 150, 0.38);
+      background: rgba(10, 3, 6, 0.8);
+      color: var(--gold-100);
+      font-size: 1.15rem;
+      letter-spacing: 0.35em;
+      text-align: center;
+      outline: none;
+    }
+
+    .pin-input:focus {
+      border-color: var(--gold-300);
+      box-shadow: 0 0 18px rgba(243, 215, 150, 0.28);
+    }
+
+    .pin-error {
+      min-height: 1.2em;
+      font-size: 0.82rem;
+      color: #ff8fab;
+    }
+
+    .vault-board {
+      width: 100%;
+      align-self: stretch;
+    }
+
+    .vault-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 22px;
+      padding: 24px 26px;
+      border-radius: 24px;
+      background: linear-gradient(155deg, rgba(36, 12, 21, 0.9), rgba(14, 5, 9, 0.94));
+      border: 1px solid rgba(243, 215, 150, 0.3);
+    }
+
+    .vault-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .vault-meta {
+      font-size: 0.82rem;
+      color: var(--ivory-muted);
+      margin-top: 6px;
+    }
+
+    .records-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .record-card {
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: rgba(24, 9, 15, 0.86);
+      border: 1px solid rgba(243, 215, 150, 0.22);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .record-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.74rem;
+      color: var(--gold-300);
+    }
+
+    .record-q {
+      font-size: 0.84rem;
+      color: rgba(253, 246, 240, 0.68);
+      margin-bottom: 5px;
+    }
+
+    .record-a {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--gold-100);
+      word-break: break-word;
+    }
+
+    .empty-state {
+      padding: 40px 20px;
+      border-radius: 20px;
+      text-align: center;
+      background: rgba(24, 9, 15, 0.65);
+      border: 1px dashed rgba(243, 215, 150, 0.28);
+      color: var(--ivory-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="romantic-backdrop" aria-hidden="true">
+    <div class="aurora-ribbon aurora-ribbon--rose"></div>
+    <div class="aurora-ribbon aurora-ribbon--gold"></div>
+  </div>
+
+  <main class="vault-shell">
+    <!-- PIN Gate (Default Locked) -->
+    <section id="pinGate" class="pin-card" aria-label="Password Protected Access">
+      <p class="eyebrow">Private Access Only</p>
+      <h1 class="section-title">Responses Vault 🔒</h1>
+      <p class="hero-subtitle" style="margin-bottom: 0;">
+        Enter your passcode to view every Question &amp; Answer submitted.
+      </p>
+      <form id="pinForm" class="pin-form">
+        <input
+          id="pinInput"
+          class="pin-input"
+          type="password"
+          inputmode="numeric"
+          placeholder="••••"
+          autocomplete="off"
+          required
+        />
+        <button class="btn-yes" type="submit" style="justify-content: center;">
+          Unlock Vault 🔓
+        </button>
+        <p id="pinError" class="pin-error"></p>
+      </form>
+    </section>
+
+    <!-- Unlocked Responses Dashboard -->
+    <section id="vaultBoard" class="vault-board" hidden>
+      <header class="vault-header">
+        <div>
+          <p class="eyebrow">Every Submission Preserved</p>
+          <h1 class="section-title" style="margin-bottom: 0;">Her Answers &amp; Promises</h1>
+          <p id="vaultMeta" class="vault-meta">Loading responses…</p>
+        </div>
+        <div class="vault-actions">
+          <button id="refreshBtn" class="ctrl-btn" type="button">↻ Refresh</button>
+          <button id="downloadTxtBtn" class="ctrl-btn ctrl-btn--gold" type="button">
+            ⬇ Download .txt File
+          </button>
+          <a href="index.html" class="ctrl-btn" style="text-decoration: none;">← Back to Site</a>
+        </div>
+      </header>
+
+      <div id="recordsList" class="records-list"></div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+    (() => {
+      "use strict";
+      const STORAGE_KEY = "dpka_qa_responses_v1";
+      const cfg = window.APP_CONFIG || {};
+      const ADMIN_PIN = String(cfg.ADMIN_PIN || "9080");
+      const CLOUD_ENDPOINT = (cfg.CLOUD_ENDPOINT || "").trim();
+
+      const pinGate = document.getElementById("pinGate");
+      const pinForm = document.getElementById("pinForm");
+      const pinInput = document.getElementById("pinInput");
+      const pinError = document.getElementById("pinError");
+      const vaultBoard = document.getElementById("vaultBoard");
+      const vaultMeta = document.getElementById("vaultMeta");
+      const recordsList = document.getElementById("recordsList");
+      const refreshBtn = document.getElementById("refreshBtn");
+      const downloadTxtBtn = document.getElementById("downloadTxtBtn");
+
+      let currentRecords = [];
+      let unlockedPin = "";
+
+      function readLocalRecords() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function mergeRecords(...lists) {
+        const map = new Map();
+        lists.flat().forEach((rec) => {
+          if (!rec || typeof rec !== "object") return;
+          const key =
+            rec.id || `${rec.timestamp || ""}|${rec.question || ""}|${rec.answer || ""}`;
+          if (!map.has(key)) {
+            map.set(key, rec);
+          }
+        });
+        return Array.from(map.values()).sort((a, b) =>
+          String(b.timestamp || "").localeCompare(String(a.timestamp || ""))
+        );
+      }
+
+      async function fetchAllRecords() {
+        vaultMeta.textContent = "Syncing responses…";
+        const localRecs = readLocalRecords();
+        let serverRecs = [];
+        let cloudRecs = [];
+        const sources = ["Browser Storage"];
+
+        // 1. Try local server.py endpoint if hosted on localhost / server
+        if (location.protocol !== "file:") {
+          try {
+            const res = await fetch(`/api/responses?pin=${encodeURIComponent(unlockedPin)}`);
+            if (res.ok) {
+              const data = await res.json();
+              if (data.ok && Array.isArray(data.records)) {
+                serverRecs = data.records;
+                sources.push("Local Server (responses.txt)");
+              }
+            }
+          } catch {
+            // Static host without server.py — expected on GitHub Pages
+          }
+        }
+
+        // 2. Try Cloud Endpoint (Google Apps Script / external store)
+        if (CLOUD_ENDPOINT) {
+          try {
+            const sep = CLOUD_ENDPOINT.includes("?") ? "&" : "?";
+            const res = await fetch(
+              `${CLOUD_ENDPOINT}${sep}pin=${encodeURIComponent(unlockedPin)}`
+            );
+            if (res.ok) {
+              const data = await res.json();
+              if (data.ok && Array.isArray(data.records)) {
+                cloudRecs = data.records;
+                sources.push("Cloud Sheet");
+              }
+            }
+          } catch {
+            sources.push("Cloud Sync Unreachable");
+          }
+        }
+
+        currentRecords = mergeRecords(localRecs, serverRecs, cloudRecs);
+        renderRecords(sources);
+      }
+
+      function renderRecords(sources) {
+        recordsList.innerHTML = "";
+        const cloudNote = CLOUD_ENDPOINT
+          ? ""
+          : " · Tip: Add CLOUD_ENDPOINT in config.js for cross-device GitHub Pages sync";
+        vaultMeta.textContent = `${currentRecords.length} response(s) · Sources: ${sources.join(", ")}${cloudNote}`;
+
+        if (currentRecords.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent =
+            "No responses recorded yet. Once she submits an answer, promise, or punishment, every Question & Answer will appear here.";
+          recordsList.appendChild(empty);
+          return;
+        }
+
+        currentRecords.forEach((rec) => {
+          const card = document.createElement("article");
+          card.className = "record-card";
+
+          const top = document.createElement("div");
+          top.className = "record-top";
+
+          const stageSpan = document.createElement("span");
+          stageSpan.textContent = `${rec.stage || "Response"} · Session ${rec.sessionId || "-"}`;
+
+          const timeSpan = document.createElement("span");
+          const dt = rec.timestamp ? new Date(rec.timestamp) : null;
+          timeSpan.textContent =
+            dt && !Number.isNaN(dt.getTime()) ? dt.toLocaleString() : rec.timestamp || "";
+
+          top.appendChild(stageSpan);
+          top.appendChild(timeSpan);
+
+          const qEl = document.createElement("p");
+          qEl.className = "record-q";
+          qEl.textContent = `Q: ${rec.question || ""}`;
+
+          const aEl = document.createElement("p");
+          aEl.className = "record-a";
+          aEl.textContent = `A: ${rec.answer || ""}`;
+
+          card.appendChild(top);
+          card.appendChild(qEl);
+          card.appendChild(aEl);
+          recordsList.appendChild(card);
+        });
+      }
+
+      function buildTxtContent(records) {
+        if (!records.length) return "No responses recorded yet.\n";
+        return records
+          .slice()
+          .reverse()
+          .map(
+            (r, idx) =>
+              `============================================================\n` +
+              `#${idx + 1}\n` +
+              `Time    : ${r.timestamp || ""}\n` +
+              `Session : ${r.sessionId || ""}\n` +
+              `Stage   : ${r.stage || ""}\n` +
+              `Question: ${r.question || ""}\n` +
+              `Answer  : ${r.answer || ""}\n`
+          )
+          .join("\n");
+      }
+
+      pinForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const entered = pinInput.value.trim();
+        if (entered !== ADMIN_PIN) {
+          pinError.textContent = "Incorrect passcode. Please try again.";
+          pinInput.value = "";
+          pinInput.focus();
+          return;
+        }
+        unlockedPin = entered;
+        pinError.textContent = "";
+        pinGate.hidden = true;
+        vaultBoard.hidden = false;
+        fetchAllRecords();
+      });
+
+      refreshBtn.addEventListener("click", fetchAllRecords);
+
+      downloadTxtBtn.addEventListener("click", () => {
+        const txt = buildTxtContent(currentRecords);
+        const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        const day = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `responses_${day}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+    })();
+  </script>
+</body>
+</html>
